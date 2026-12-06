@@ -107,16 +107,7 @@
 </div>
 
 </div>
-<input accept="image/*" class="hidden" id="creatorPhotoInput" onchange="handleCreatorPhotoFile(event)" type="file" aria-label="Subir foto del equipo"/>
 <!-- Botones de foto: subir, rotar (0°, 90°, 180°, 270°) y quitar -->
-<div class="w-full flex flex-wrap items-center justify-center gap-2" id="photoActionButtons">
-<button class="px-3.5 py-2 rounded-xl text-xs font-bold btn-accent transition-all" onclick="openPhotoPicker()" type="button" aria-label="Subir foto">
-<span data-editable-key="uploadPhotoBtnText"></span>
-</button>
-<button class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" id="rotatePhotoBtn" onclick="rotateCreatorPhoto()" type="button">
-<span data-editable-key="rotatePhotoBtnText"></span> (<span id="photoDegLabel">90°</span>)
-            </button>
-</div>
 </div>
 <!-- Información visible de creadores -->
 <div class="pt-3 border-t border-slate-100 space-y-2 text-sm creator-names">
@@ -2965,22 +2956,6 @@
 <input class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-main-custom ring-custom" oninput="updateTextKey('photoEmptyText', this.value)" type="text" value=""/>
 </div>
 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-<label class="block text-[11px] font-bold text-sec-custom">Texto al pasar cursor en foto</label>
-<input class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-main-custom ring-custom" oninput="updateTextKey('photoChangeBadge', this.value)" type="text" value=""/>
-</div>
-<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-<label class="block text-[11px] font-bold text-sec-custom">Botón subir foto</label>
-<input class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-main-custom ring-custom" oninput="updateTextKey('uploadPhotoBtnText', this.value)" type="text" value=""/>
-</div>
-<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-<label class="block text-[11px] font-bold text-sec-custom">Botón rotar foto</label>
-<input class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-main-custom ring-custom" oninput="updateTextKey('rotatePhotoBtnText', this.value)" type="text" value=""/>
-</div>
-<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-<label class="block text-[11px] font-bold text-sec-custom">Botón quitar foto</label>
-<input class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-main-custom ring-custom" oninput="updateTextKey('clearPhotoBtnText', this.value)" type="text" value=""/>
-</div>
-<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
 <label class="block text-[11px] font-bold text-sec-custom">Etiqueta Nombre(s)</label>
 <input class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-main-custom ring-custom" oninput="updateTextKey('creatorsLabelText', this.value)" type="text" value="Creadores:"/>
 </div>
@@ -3259,7 +3234,7 @@
 <span class="px-2.5 py-0.5 rounded-full badge-soft">Prefijo preposicional</span>
 </div>
 <div class="perspective-1000 max-w-xl mx-auto">
-<div class="relative w-full min-h-[220px] cursor-pointer preserve-3d rotate-y-180" onclick="study.fcFlipped = !study.fcFlipped; renderFlashcardsStage();" role="button" tabindex="0">
+<div class="relative w-full min-h-[220px] cursor-pointer preserve-3d" onclick="flipFlashcard(this)" role="button" tabindex="0">
 <div class="backface-hidden absolute inset-0 rounded-3xl border-2 border-slate-200 bg-white p-6 flex flex-col items-center justify-center text-center space-y-2 shadow-2xs">
 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Prefijo / Sufijo</span>
 <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">Supra-Supra</div>

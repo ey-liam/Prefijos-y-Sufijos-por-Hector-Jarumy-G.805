@@ -739,11 +739,7 @@
     /* =======================================================================
        5. FOTO DE CREADORES: SUBIR, URL, ARRASTRAR, ROTAR, ZOOM Y FORMA
        ======================================================================= */
-    function openPhotoPicker() {
-      document.getElementById('creatorPhotoInput').click();
-    }
-
-    function syncPhotoUI() {
+        function syncPhotoUI() {
       const area = document.getElementById('photoDropArea');
       const img = document.getElementById('creatorPhotoPreview') || document.getElementById('creatorPhotoImg');
       const emptyBox = document.getElementById('creatorPhotoEmptyState');
@@ -780,45 +776,7 @@
       }
     }
 
-    function loadCreatorPhotoFile(file) {
-      if (!file || !file.type.startsWith('image/')) {
-        showBanner('Selecciona un archivo de imagen válido.', true);
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 480;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-
-          state.photoDataUrl = canvas.toDataURL('image/webp', 0.86);
-          state.photoRotation = 0;
-          syncAllInputsAndViews();
-          saveToStorage();
-          showBanner('¡Foto cargada en la sección de creadores!');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function setPhotoFromUrl(url) {
+        function setPhotoFromUrl(url) {
       const clean = String(url || '').trim();
       state.photoDataUrl = clean;
       state.photoRotation = 0;
@@ -828,36 +786,7 @@
       saveToStorage();
     }
 
-    function handleCreatorPhotoFile(event) {
-      const file = event.target.files?.[0];
-      if (file) loadCreatorPhotoFile(file);
-      event.target.value = '';
-    }
-
-    function onPhotoDragOver(e) {
-      e.preventDefault();
-      document.getElementById('photoDropArea').classList.add('ring-4', 'ring-purple-200');
-    }
-
-    function onPhotoDragLeave(e) {
-      e.preventDefault();
-      document.getElementById('photoDropArea').classList.remove('ring-4', 'ring-purple-200');
-    }
-
-    function onPhotoDrop(e) {
-      e.preventDefault();
-      document.getElementById('photoDropArea').classList.remove('ring-4', 'ring-purple-200');
-      const file = e.dataTransfer?.files?.[0];
-      if (file) loadCreatorPhotoFile(file);
-    }
-
-    function rotateCreatorPhoto() {
-      state.photoRotation = (Number(state.photoRotation || 0) + 90) % 360;
-      syncPhotoUI();
-      saveToStorage();
-    }
-
-    function clearCreatorPhoto() {
+                        function clearCreatorPhoto() {
       // Foto protegida: no se permite quitar la foto de Héctor & Jarumy
       if (PHOTO_PROTECTED) { showBanner('La foto de Héctor & Jarumy no se puede quitar.'); return; }
     }
@@ -1518,14 +1447,14 @@
       renderMemoramaBoard();
     }
 
-    function flipMemoramaTile(index) {
+    function flipMemoramaTile(index, el) {
       if (memo.locked) return;
       if (memo.flippedIndices.includes(index)) return;
       const tile = memo.deck[index];
       if (!tile || memo.matchedPairIds.includes(tile.pairId)) return;
 
       memo.flippedIndices.push(index);
-      renderMemoramaBoard();
+      if (el) el.classList.add('rotate-y-180');
 
       if (memo.flippedIndices.length === 2) {
         memo.moves += 1;
@@ -1540,12 +1469,21 @@
           if (isMatch) {
             memo.matchedPairIds.push(t1.pairId);
             playGameEffect('match');
+            memo.flippedIndices = [];
+            memo.locked = false;
+            renderMemoramaBoard();
           } else {
             playGameEffect('miss');
+            const b1 = document.getElementById('memoTile' + i1);
+            const b2 = document.getElementById('memoTile' + i2);
+            if (b1) b1.classList.remove('rotate-y-180');
+            if (b2) b2.classList.remove('rotate-y-180');
+            setTimeout(() => {
+              memo.flippedIndices = [];
+              memo.locked = false;
+              renderMemoramaBoard();
+            }, 560);
           }
-          memo.flippedIndices = [];
-          memo.locked = false;
-          renderMemoramaBoard();
         }, 700);
       }
     }
@@ -1611,7 +1549,8 @@
                   <div class="perspective-1000 h-32">
                     <button
                       type="button"
-                      onclick="flipMemoramaTile(${idx})"
+                      id="memoTile${idx}"
+                      onclick="flipMemoramaTile(${idx}, this)"
                       class="w-full h-full relative preserve-3d ${isRevealed ? 'rotate-y-180' : ''} focus:outline-none"
                     >
                       <div class="backface-hidden absolute inset-0 rounded-2xl border-2 border-slate-200 bg-white hover:border-purple-400 flex flex-col items-center justify-center p-2 shadow-2xs">
@@ -1638,6 +1577,11 @@
     }
 
     /* --- FLASHCARDS --- */
+    function flipFlashcard(el) {
+      study.fcFlipped = !study.fcFlipped;
+      if (el) el.classList.toggle('rotate-y-180', study.fcFlipped);
+    }
+
     function renderFlashcardsStage() {
       const stage = document.getElementById('studyModeStage');
       if (!stage) return;
@@ -1653,7 +1597,8 @@
 
           <div class="perspective-1000 max-w-xl mx-auto">
             <div
-              onclick="study.fcFlipped = !study.fcFlipped; renderFlashcardsStage();"
+              onclick="flipFlashcard(this)"
+             
               role="button"
               tabindex="0"
               class="relative w-full min-h-[220px] cursor-pointer preserve-3d ${study.fcFlipped ? 'rotate-y-180' : ''}"
