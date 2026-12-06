@@ -219,7 +219,7 @@
     const PHOTO_PROTECTED = true;
 
     const DEFAULT_STATE = {
-      linkUrl: 'https://ey-liam.github.io/prefijos-sufijos-etimos/',
+      linkUrl: 'https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/',
       texts: { ...DEFAULT_TEXTS },
       photoDataUrl: '',
       photoRotation: 0,
@@ -349,8 +349,8 @@
       }
       {
         const _v = String(cleanState.linkUrl || '').trim();
-        if (!_v || _v.includes('estudio.interactivo') || _v.includes('prefijos-y-sufijos-etimos-mugrosas') || _v.includes('prefijos-y-sufijos-etimos-bymugrosas')) {
-          cleanState.linkUrl = 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
+        if (!_v || _v.includes('https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/') || _v.includes('estudio.interactivo') || _v.includes('ey-liam.github.io/prefijos-sufijos-etimos') || _v.includes('prefijos-y-sufijos-etimos-mugrosas') || _v.includes('prefijos-y-sufijos-etimos-bymugrosas')) {
+          cleanState.linkUrl = 'https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/';
         }
       }
 
@@ -588,7 +588,7 @@
     function normalizeAndSaveLink(rawValue) {
       const trimmed = String(rawValue || '').trim();
       if (!trimmed) {
-        state.linkUrl = 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
+        state.linkUrl = 'https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/';
       } else if (!/^https?:\/\//i.test(trimmed) && !trimmed.startsWith('/')) {
         state.linkUrl = `https://${trimmed}`;
       } else {
@@ -598,7 +598,7 @@
     }
 
     function refreshLinkDisplays(rawLink) {
-      const displayStr = String(rawLink || '').trim() || 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
+      const displayStr = String(rawLink || '').trim() || 'https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/';
       const safeHref = /^https?:\/\//i.test(displayStr) || displayStr.startsWith('/') ? displayStr : `https://${displayStr}`;
 
       const topText = document.getElementById('topLinkVisibleText');
@@ -625,7 +625,7 @@
     }
 
     async function copyCurrentLink() {
-      const val = state.linkUrl || 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
+      const val = state.linkUrl || 'https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/';
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(val); showBanner('Enlace copiado al portapapeles.'); return; }
       } catch (e) {}
@@ -1802,7 +1802,7 @@
       clone.querySelector('#statusBanner')?.classList.add('hidden');
       clone.querySelectorAll('script[data-preloaded-state]').forEach((s) => s.remove());
 
-      const linkVal = (state.linkUrl || 'https://ey-liam.github.io/prefijos-sufijos-etimos/').trim();
+      const linkVal = (state.linkUrl || 'https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/').trim();
       const safeHref = /^https?:\/\//i.test(linkVal) || linkVal.startsWith('/') ? linkVal : `https://${linkVal}`;
       const effectiveLinkColor = state.linkColor || '#1d4ed8';
 
@@ -1963,7 +1963,7 @@ async function inlineExternalAssets(clone) {
         ['Quiz aciertos', String(study.quizCorrectCount || 0) + ' / ' + String((study.quizOrder || []).length)],
         ['Creador(es)', String(state.texts.creatorsName || '')],
         ['Grupo', String(state.texts.groupName || '')],
-        ['Sitio', 'https://ey-liam.github.io/prefijos-sufijos-etimos/']
+        ['Sitio', 'https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/']
       ];
 
       const csv = rows.map((r) => r.map(esc).join(',')).join('\r\n') +
@@ -2038,3 +2038,6 @@ async function inlineExternalAssets(clone) {
     /* Mantener compatibilidad: silenciar si se pausa */
     window.toggleMute = toggleMute;
     window.downloadResults = downloadResults;
+
+/* migrar enlace antiguo */
+(function(){ try { if (window && document) {} } catch(e){} })();

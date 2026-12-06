@@ -11,7 +11,7 @@ Publicado con **GitHub Pages**.
 Una vez activado Pages, el sitio queda en:
 
 ```
-https://ey-liam.github.io/prefijos-sufijos-etimos/
+https://ey-liam.github.io/Prefijos-y-Sufijos-por-Hector-Jarumy-G.805/
 ```
 
 ## 📁 Estructura

@@ -142,3 +142,16 @@
 .creator-card .creator-names { padding-top: .9rem; }
 .creator-card #sidebarCreatorsText { font-size: 1.25rem !important; font-weight: 800; line-height: 1.2; color: var(--color-text-primary, #0f172a); }
 .creator-card .creator-names .text-\[11px\] { letter-spacing: .04em; }
+
+/* Imagen protegida: SOLO animación hover, NADA al pulsar */
+.creator-photo-protected { cursor: default !important; user-select: none; }
+.creator-photo-protected * { pointer-events: none; }      /* la imagen no recibe clicks */
+.creator-photo-protected #creatorPhotoPreview,
+.creator-photo-protected #creatorPhotoImg { transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+.creator-photo-protected:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -12px rgba(30,27,75,.35); }
+.creator-photo-protected:hover #creatorPhotoPreview,
+.creator-photo-protected:hover #creatorPhotoImg { transform: scale(1.04) rotate(90deg); }
+.creator-photo-protected .photo-hover-badge { display: none !important; }
+/* sin efectos de pulsación */
+.creator-photo-protected:active { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .creator-photo-protected, .creator-photo-protected * { transition: none !important; animation: none !important; } }
