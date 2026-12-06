@@ -1991,7 +1991,8 @@ async function inlineExternalAssets(clone) {
       const muted = Boolean(state.audio.muted);
       btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
       btn.title = muted ? 'Activar sonido' : 'Silenciar música';
-btn.classList.toggle('is-muted', muted);
+      btn.setAttribute('aria-label', muted ? 'Sonido off' : 'Sonido on');
+      btn.classList.toggle('is-muted', muted);
       const icon = btn.querySelector('[data-mute-icon]');
       if (icon) icon.textContent = muted ? '🔇' : '🔊';
       const label = btn.querySelector('[data-mute-label]');
