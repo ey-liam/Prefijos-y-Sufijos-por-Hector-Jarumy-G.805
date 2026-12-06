@@ -8,21 +8,21 @@
       freeEditLabel: 'Edición Libre en Página: OFF',
       copyLinkBtnText: 'Copiar liga',
       topDownloadBtnText: 'Descargar resultados',
-      pageTitle: 'Prefijos y sufijos étimos',
+      pageTitle: 'Prefijos y Sufijos por Héctor & Jarumy G.805',
       headerChipText: 'Solo prefijos y sufijos',
       pageSubtitle: 'Espacio personalizable para crear y memorizar prefijos y sufijos de origen latino',
       navMainText: 'Página Principal',
       navEditorText: 'Modo Editor (Tarjetas y Diseño)',
       navPlayText: 'Actividad Interactiva',
       creatorsCardTitle: 'Creadores y Foto del Equipo',
-      groupName: 'Grupo sin definir',
+      groupName: 'G.805',
       photoEmptyText: 'Sube tu foto aquí (Clic o arrastrar)',
       photoChangeBadge: 'Cambiar foto',
       uploadPhotoBtnText: 'Subir foto',
       rotatePhotoBtnText: 'Rotar 90°',
       clearPhotoBtnText: 'Quitar',
       creatorsLabelText: 'Nombre(s)',
-      creatorsName: 'Jarumy & Héctor',
+      creatorsName: 'Héctor & Jarumy',
       notesLabelText: 'Notas del equipo',
       teamNotes: 'Personaliza tus datos y evidencias para la actividad.',
       musicSectionTitle: 'Música y Ambiente de Estudio',
@@ -213,6 +213,11 @@
       strong: '0 14px 30px -10px rgba(15, 23, 42, 0.24)'
     };
 
+    
+    /* Foto protegida de Héctor & Jarumy: no se puede quitar */
+    const PROTECTED_PHOTO = (window.__PRELOADED_CUSTOM_STATE__ && window.__PRELOADED_CUSTOM_STATE__.photoDataUrl) || '';
+    const PHOTO_PROTECTED = true;
+
     const DEFAULT_STATE = {
       linkUrl: 'https://ey-liam.github.io/prefijos-sufijos-etimos/',
       texts: { ...DEFAULT_TEXTS },
@@ -327,9 +332,18 @@
         }
       };
 
-      if (!cleanState.texts.creatorsName || String(cleanState.texts.creatorsName).trim() === '') {
-        cleanState.texts.creatorsName = 'Jarumy & Héctor';
+      if (PHOTO_PROTECTED && !cleanState.photoDataUrl && PROTECTED_PHOTO) { cleanState.photoDataUrl = PROTECTED_PHOTO; }
+
+      if (!cleanState.texts.creatorsName || String(cleanState.texts.creatorsName).trim() === '') { cleanState.texts.creatorsName = 'Héctor & Jarumy'; }
+      // Migrar datos antiguos + remarcar siempre los nombres de Héctor & Jarumy G.805
+      {
+        const _n = String(cleanState.texts.creatorsName || '').trim();
+        if (_n === 'Jarumy & Héctor' || _n === 'Jarumy & Hector' || _n === 'Hector & Jarumy') cleanState.texts.creatorsName = 'Héctor & Jarumy';
+        const _g = String(cleanState.texts.groupName || '').trim();
+        if (_g === '505' || _g === 'Grupo505' || _g === 'Grupo 505') cleanState.texts.groupName = 'G.805';
+        if (cleanState.texts.pageTitle === 'Prefijos y sufijos étimos') cleanState.texts.pageTitle = 'Prefijos y Sufijos por Héctor & Jarumy G.805';
       }
+
       if (!cleanState.texts.welcomeHeading || String(cleanState.texts.welcomeHeading).trim() === '') {
         cleanState.texts.welcomeHeading = 'Holaa ¿Esta list@ para practicar?';
       }
@@ -647,7 +661,7 @@
     }
 
     function syncAllInputsAndViews() {
-      document.title = state.texts.pageTitle || 'Prefijos y sufijos étimos';
+      document.title = state.texts.pageTitle || 'Prefijos y Sufijos por Héctor & Jarumy G.805';
 
       // Sincronizar todos los elementos con data-editable-key
       document.querySelectorAll('[data-editable-key]').forEach((el) => {
@@ -731,10 +745,10 @@
 
     function syncPhotoUI() {
       const area = document.getElementById('photoDropArea');
-      const img = document.getElementById('creatorPhotoPreview');
+      const img = document.getElementById('creatorPhotoPreview') || document.getElementById('creatorPhotoImg');
       const emptyBox = document.getElementById('creatorPhotoEmptyState');
       const rotateBtn = document.getElementById('rotatePhotoBtn');
-      const clearBtn = document.getElementById('clearPhotoBtn');
+      const clearBtn = document.getElementById('clearPhotoBtn'); // puede no existir (foto protegida)
       const degLabel = document.getElementById('photoDegLabel');
 
       const deg = Number(state.photoRotation || 0) % 360;
@@ -749,19 +763,20 @@
       if (degLabel) degLabel.textContent = `${deg}°`;
 
       if (state.photoDataUrl) {
-        img.src = state.photoDataUrl;
-        const rotScale = deg % 180 !== 0 ? 1.12 : 1;
-        img.style.transform = `rotate(${deg}deg) scale(${(rotScale * zoomFactor).toFixed(3)})`;
-        img.classList.remove('hidden');
-        emptyBox.classList.add('hidden');
-        rotateBtn.classList.remove('hidden');
-        clearBtn.classList.remove('hidden');
+        if (img) {
+          img.src = state.photoDataUrl;
+          const rotScale = deg % 180 !== 0 ? 1.12 : 1;
+          img.style.transform = `rotate(${deg}deg) scale(${(rotScale * zoomFactor).toFixed(3)})`;
+          img.classList.remove('hidden');
+        }
+        if (emptyBox) emptyBox.classList.add('hidden');
+        if (rotateBtn) rotateBtn.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
       } else {
-        img.removeAttribute('src');
-        img.classList.add('hidden');
-        emptyBox.classList.remove('hidden');
-        rotateBtn.classList.add('hidden');
-        clearBtn.classList.add('hidden');
+        if (img) { img.removeAttribute('src'); img.classList.add('hidden'); }
+        if (emptyBox) emptyBox.classList.remove('hidden');
+        if (rotateBtn) rotateBtn.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
       }
     }
 
@@ -843,12 +858,8 @@
     }
 
     function clearCreatorPhoto() {
-      state.photoDataUrl = '';
-      state.photoRotation = 0;
-      state.photoZoom = 100;
-      syncAllInputsAndViews();
-      saveToStorage();
-      showBanner('Foto eliminada.');
+      // Foto protegida: no se permite quitar la foto de Héctor & Jarumy
+      if (PHOTO_PROTECTED) { showBanner('La foto de Héctor & Jarumy no se puede quitar.'); return; }
     }
 
     /* =======================================================================
