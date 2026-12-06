@@ -39,9 +39,9 @@
 </div>
 <div class="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-auto">
 <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" data-editable-key="autoSaveBadge" id="autoSaveBadge">Guardado automático activo</span>
-<button id="muteToggle" type="button" class="mute-toggle px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 transition-all" aria-pressed="false" aria-label="Silenciar música" title="Silenciar música" onclick="toggleMute()"><span data-mute-icon aria-hidden="true">🔊</span> <span data-mute-label>Sonido on</span></button>
+<button id="muteToggle" type="button" class="mute-toggle px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 transition-all" aria-pressed="false"  title="Silenciar música" onclick="toggleMute()"><span data-mute-icon aria-hidden="true">🔊</span> <span data-mute-label>Sonido on</span></button>
 <details class="dropdown share-dropdown">
-  <summary class="dropdown-summary" aria-label="Compartir enlace">
+  <summary class="dropdown-summary">
     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Compartir <span aria-hidden="true">▾</span></summary>
   <div class="dropdown-panel share-panel" role="group" aria-label="Copiar enlace y código QR">
@@ -3301,7 +3301,7 @@
     <input class="music-input" data-role="track-title-input" oninput="updateTrackTitle(this.value)" placeholder="Nombre de la canción o ambiente..." type="text" aria-label="Nombre de la pista">
   </div>
   <div class="music-row music-controls">
-    <button class="music-btn music-btn-primary" data-action="toggle-play" onclick="toggleMusicPlayback()" type="button" aria-label="Reproducir o pausar">
+    <button class="music-btn music-btn-primary" data-action="toggle-play" onclick="toggleMusicPlayback()" type="button">
       <span data-label="play-state">▶ Reproducir</span></button>
     <button class="music-btn" data-action="toggle-ambient" onclick="useAmbientSynthTrack(true)" type="button">
       <span data-editable-key="ambientBtnText">♪ Ambiente suave</span></button>
@@ -3315,7 +3315,7 @@
   </div>
   <div class="music-row music-source">
     <label class="music-btn music-upload"><span data-editable-key="uploadAudioBtnText">Subir audio (MP3 / WAV / OGG)</span>
-      <input accept="audio/*,.mp3,.wav,.ogg" class="hidden" onchange="handleLocalAudioUpload(event)" type="file" aria-label="Subir audio"></label>
+      <input accept="audio/*,.mp3,.wav,.ogg" class="hidden" onchange="handleLocalAudioUpload(event)" type="file"></label>
     <span class="music-track" data-label="track-name">Ambiente suave (Web Audio)</span>
   </div>
   <div class="music-row music-url">

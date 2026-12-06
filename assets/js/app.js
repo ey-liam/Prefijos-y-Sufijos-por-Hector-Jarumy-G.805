@@ -333,8 +333,11 @@
       if (!cleanState.texts.welcomeHeading || String(cleanState.texts.welcomeHeading).trim() === '') {
         cleanState.texts.welcomeHeading = 'Holaa ¿Esta list@ para practicar?';
       }
-      if (!cleanState.linkUrl || String(cleanState.linkUrl).trim() === '') {
-        cleanState.linkUrl = 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
+      {
+        const _v = String(cleanState.linkUrl || '').trim();
+        if (!_v || _v.includes('estudio.interactivo') || _v.includes('prefijos-y-sufijos-etimos-mugrosas') || _v.includes('prefijos-y-sufijos-etimos-bymugrosas')) {
+          cleanState.linkUrl = 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
+        }
       }
 
       return cleanState;
@@ -1987,9 +1990,8 @@ async function inlineExternalAssets(clone) {
       if (!btn) return;
       const muted = Boolean(state.audio.muted);
       btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
-      btn.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar música');
       btn.title = muted ? 'Activar sonido' : 'Silenciar música';
-      btn.classList.toggle('is-muted', muted);
+btn.classList.toggle('is-muted', muted);
       const icon = btn.querySelector('[data-mute-icon]');
       if (icon) icon.textContent = muted ? '🔇' : '🔊';
       const label = btn.querySelector('[data-mute-label]');
