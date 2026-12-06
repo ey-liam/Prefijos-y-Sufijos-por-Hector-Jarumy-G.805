@@ -17,10 +17,7 @@
       creatorsCardTitle: 'Creadores y Foto del Equipo',
       groupName: 'G.805',
       photoEmptyText: 'Sube tu foto aquí (Clic o arrastrar)',
-      photoChangeBadge: 'Cambiar foto',
-      uploadPhotoBtnText: 'Subir foto',
-      rotatePhotoBtnText: 'Rotar 90°',
-      clearPhotoBtnText: 'Quitar',
+
       creatorsLabelText: 'Nombre(s)',
       creatorsName: 'Héctor & Jarumy',
       notesLabelText: 'Notas del equipo',
@@ -86,10 +83,7 @@
       creatorsCardTitle: 'Título tarjeta creadores',
       groupName: 'Etiqueta de grupo',
       photoEmptyText: 'Texto sin foto',
-      photoChangeBadge: 'Texto al pasar cursor en foto',
-      uploadPhotoBtnText: 'Botón subir foto',
-      rotatePhotoBtnText: 'Botón rotar foto',
-      clearPhotoBtnText: 'Botón quitar foto',
+
       creatorsLabelText: 'Etiqueta Nombre(s)',
       creatorsName: 'Nombres de creadores',
       notesLabelText: 'Etiqueta Notas',
