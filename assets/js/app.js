@@ -287,17 +287,13 @@
        2. INICIALIZACIÓN, GUARDADO AUTOMÁTICO Y EDICIÓN LIBRE EN PÁGINA
        ======================================================================= */
     function init() {
-      if (window.__PRELOADED_CUSTOM_STATE__) {
+      // Guardado automático: al abrir, restaura lo guardado (cookies/localStorage); si no hay nada, usa el estado inicial
+      const savedRaw = storageGet(STORAGE_KEY);
+      if (savedRaw) {
+        try { state = mergeState(DEFAULT_STATE, JSON.parse(savedRaw)); }
+        catch (e) { console.warn('Guardado local corrupto, se ignora:', e); }
+      } else if (window.__PRELOADED_CUSTOM_STATE__) {
         state = mergeState(DEFAULT_STATE, window.__PRELOADED_CUSTOM_STATE__);
-      } else {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            state = mergeState(DEFAULT_STATE, JSON.parse(raw));
-          }
-        } catch (e) {
-          console.warn('Error cargando guardado local:', e);
-        }
       }
 
       htmlAudio.loop = Boolean(state.audio.loop);
@@ -344,6 +340,66 @@
       return cleanState;
     }
 
+    
+    /* ---------- Persistencia por COOKIES (+ fallback localStorage) ---------- */
+    const COOKIE_MAX = 3000;
+    const COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 5; // 5 años
+
+    function _getCookieRaw(name) {
+      const parts = document.cookie ? document.cookie.split('; ') : [];
+      for (const part of parts) {
+        const eq = part.indexOf('=');
+        const k = eq >= 0 ? part.slice(0, eq) : part;
+        if (k === name) return eq >= 0 ? part.slice(eq + 1) : '';
+      }
+      return null;
+    }
+    function _getCookie(name) {
+      const v = _getCookieRaw(name);
+      if (v == null) return null;
+      try { return decodeURIComponent(v); } catch (e) { return v; }
+    }
+    function _setCookie(name, value, maxAge) {
+      document.cookie = name + '=' + encodeURIComponent(value) + ';path=/;max-age=' + maxAge + ';SameSite=Lax';
+    }
+    function _clearCookie(name) { document.cookie = name + '=;path=/;max-age=0'; }
+
+    function storageSet(key, value) {
+      value = String(value);
+      // fallback silencioso
+      try { localStorage.setItem(key, value); } catch (e) {}
+      // limpiar cookies antiguas
+      const oldCount = Number(_getCookieRaw(key + '.n') || 0);
+      for (let i = 0; i < oldCount + 8; i++) _clearCookie(key + '.' + i);
+      _clearCookie(key + '.n'); _clearCookie(key);
+      const enc = encodeURIComponent(value);
+      try {
+        if (enc.length <= COOKIE_MAX) {
+          _setCookie(key, value, COOKIE_MAX_AGE);
+        } else {
+          const chunks = [];
+          for (let i = 0; i < enc.length; i += COOKIE_MAX) chunks.push(enc.slice(i, i + COOKIE_MAX));
+          document.cookie = key + '.n=' + chunks.length + ';path=/;max-age=' + COOKIE_MAX_AGE + ';SameSite=Lax';
+          chunks.forEach((c, i) => { document.cookie = key + '.' + i + '=' + c + ';path=/;max-age=' + COOKIE_MAX_AGE + ';SameSite=Lax'; });
+        }
+      } catch (e) { /* fallback localStorage ya aplicado */ }
+    }
+
+    function storageGet(key) {
+      // 1) cookies
+      const single = _getCookie(key);
+      if (single != null && single !== '') return single;
+      const n = Number(_getCookieRaw(key + '.n') || 0);
+      if (n > 0) {
+        let enc = ''; let ok = true;
+        for (let i = 0; i < n; i++) { const c = _getCookieRaw(key + '.' + i); if (c == null) { ok = false; break; } enc += c; }
+        if (ok && enc !== '') { try { return decodeURIComponent(enc); } catch (e) { return enc; } }
+      }
+      // 2) localStorage
+      try { const ls = localStorage.getItem(key); if (ls != null) return ls; } catch (e) {}
+      return null;
+    }
+
     function saveToStorage() {
       try {
         const toSave = {
@@ -353,7 +409,7 @@
             isPlaying: false
           }
         };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        storageSet(STORAGE_KEY, JSON.stringify(toSave));
       } catch (err) {
         showBanner('Aviso: el almacenamiento local está lleno (prueba una imagen más ligera).', true);
       }
@@ -551,15 +607,17 @@
       return clean || 'prefijos-y-sufijos-etimos-mugrosas';
     }
 
-    function copyCurrentLink() {
+    async function copyCurrentLink() {
       const val = state.linkUrl || 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(val); showBanner('Enlace copiado al portapapeles.'); return; }
+      } catch (e) {}
       const temp = document.createElement('input');
-      temp.value = val;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
+      temp.value = val; temp.style.position = 'fixed'; temp.style.opacity = '0';
+      document.body.appendChild(temp); temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(temp);
-      showBanner('Liga copiada al portapapeles.');
+      showBanner('Enlace copiado al portapapeles.');
     }
 
     function updateProfileField(key, value) {

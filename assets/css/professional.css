@@ -101,3 +101,38 @@
   .dropdown-panel { animation: none; }
   .mute-toggle, .dropdown-summary, .bb-btn, .dropdown-item { transition: none; }
 }
+
+
+/* ---------- Música / ambiente: panel limpio ---------- */
+.music-panel { display: flex; flex-direction: column; gap: .55rem; }
+.music-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.music-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-secondary, #475569); }
+.music-input { flex: 1 1 8rem; min-width: 6rem; padding: .5rem .7rem; border-radius: .6rem; border: 1px solid var(--color-border, #ddd6fe); background: #fff; font-size: .78rem; color: var(--color-text-primary, #0f172a); }
+.music-btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 40px; padding: .5rem .8rem; border-radius: .65rem; border: 1px solid var(--color-border, #ddd6fe); background: #fff; color: var(--color-text-primary, #0f172a); font-size: .76rem; font-weight: 700; cursor: pointer; transition: background-color .15s ease, transform .12s ease, border-color .15s ease; }
+.music-btn:hover { background: #f8fafc; border-color: var(--color-accent, #6d28d9); }
+.music-btn:active { transform: scale(.97); }
+.music-btn-primary { background: var(--color-accent, #6d28d9); color: #fff; border-color: transparent; }
+.music-btn-primary:hover { filter: brightness(.94); background: var(--color-accent, #6d28d9); }
+.music-upload { cursor: pointer; }
+.music-range { flex: 1 1 6rem; accent-color: var(--color-accent, #6d28d9); }
+.music-pct { font-size: .72rem; font-weight: 700; color: var(--color-text-secondary, #475569); min-width: 2.5rem; text-align: right; }
+.music-track { font-size: .72rem; color: var(--color-text-secondary, #475569); }
+.music-source { justify-content: space-between; }
+
+/* ---------- Opciones avanzadas (Edición Libre casi escondida) ---------- */
+.advanced-panel { max-width: 80rem; margin: .5rem auto 0; width: calc(100% - 2rem); opacity: .55; transition: opacity .2s ease; }
+.advanced-panel:hover, .advanced-panel[open] { opacity: 1; }
+.advanced-summary { cursor: pointer; font-size: .7rem; color: var(--color-text-secondary, #475569); list-style: none; padding: .35rem .5rem; user-select: none; }
+.advanced-summary::-webkit-details-marker { display: none; }
+.advanced-body { padding: .5rem; display: flex; justify-content: flex-end; }
+
+/* ---------- Footer profesional ---------- */
+.site-footer { border-top: 1px solid var(--color-border, #ddd6fe); margin-top: 1.5rem; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px)); background: var(--surface-card, #ffffff); }
+.site-footer-inner { max-width: 80rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; font-size: .72rem; color: var(--color-text-secondary, #475569); }
+.footer-gh { font-weight: 700; color: var(--color-link, #1d4ed8); text-decoration: none; }
+.footer-gh:hover { text-decoration: underline; }
+
+/* ---------- QR ---------- */
+.dropdown-qr { display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: .6rem .5rem .3rem; }
+.qr-url { font-size: .64rem; color: var(--color-text-secondary, #475569); word-break: break-all; text-align: center; }
+.copy-link-btn { font-weight: 700; color: var(--color-accent, #6d28d9); }
