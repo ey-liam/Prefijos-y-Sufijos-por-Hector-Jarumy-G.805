@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#6d28d9">
+  <title>Página no encontrada · Prefijos y sufijos étimos</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 2rem;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      background: #f5f3ff; color: #0f172a; text-align: center;
+    }
+    .card {
+      background: #fff; border: 1px solid #ddd6fe; border-radius: 20px;
+      padding: 2.5rem 2rem; max-width: 32rem; box-shadow: 0 8px 24px -10px rgba(30,27,75,.14);
+      animation: pop .5s cubic-bezier(.22,.61,.36,1) both;
+    }
+    h1 { font-size: clamp(3rem, 12vw, 5rem); margin: 0 0 .5rem; color: #6d28d9; line-height: 1; }
+    p { color: #475569; margin: .25rem 0 1.5rem; }
+    a {
+      display: inline-block; background: #6d28d9; color: #fff; text-decoration: none;
+      padding: .8rem 1.4rem; border-radius: 14px; font-weight: 700;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    a:hover { filter: brightness(.93); transform: translateY(-1px); }
+    a:active { transform: scale(.97); }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .card { animation: none; } a { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>404</h1>
+    <p>No encontramos esa página. Volvamos al estudio de prefijos y sufijos.</p>
+    <a href="./">Volver al inicio</a>
+  </main>
+</body>
+</html>

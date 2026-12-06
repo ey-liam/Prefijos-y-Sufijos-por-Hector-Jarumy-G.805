@@ -1,0 +1,207 @@
+/* =====================================================================
+   enhance.css — mejoras de diseño, responsividad, accesibilidad y
+   animación. Se carga al final para refinar sin romper el estilo base.
+   ===================================================================== */
+
+/* ---------- Base estable ---------- */
+:root {
+  --reveal-distance: 18px;
+  --reveal-duration: 0.55s;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+  min-height: 100dvh;
+  overscroll-behavior-y: contain;
+}
+
+/* Evita desbordes horizontales en móvil */
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
+
+/* Objetivos táctiles más cómodos en móvil */
+button, [role="button"], a.active-link-anchor, label, input[type="range"] { touch-action: manipulation; }
+
+/* ---------- Accesibilidad ---------- */
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent, #6d28d9) 55%, transparent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* animación de entrada suave para la página */
+  body { animation: pageIn 0.5s var(--ease-out) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance)) scale(0.985);
+  transition:
+    opacity var(--reveal-duration) var(--ease-out),
+    transform var(--reveal-duration) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Tarjetas: hover sutil + entrada ---------- */
+.surface-card {
+  transition:
+    transform 0.28s var(--ease-out),
+    box-shadow 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out),
+    background-color 0.25s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .surface-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -14px rgba(30, 27, 75, 0.28);
+    border-color: color-mix(in srgb, var(--color-accent, #6d28d9) 35%, var(--color-border, #ddd6fe));
+  }
+}
+
+/* ---------- Botones: micro-interacciones + ripple ---------- */
+.btn-accent, .btn-primary-dark, button, .nav-pill {
+  transition:
+    transform 0.16s var(--ease-out),
+    filter 0.16s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-accent:active, .btn-primary-dark:active, button:active { transform: scale(0.97); }
+  .nav-pill:active { transform: scale(0.96); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-accent:hover, .btn-primary-dark:hover { transform: translateY(-1px); }
+  button:not(:disabled):hover { filter: brightness(1.02); }
+}
+
+/* Tamaño táctil mínimo recomendado (44px) en móvil */
+@media (max-width: 640px) {
+  button, [role="button"], a.active-link-anchor, label[class*="rounded"] {
+    min-height: 44px;
+  }
+  .nav-pill { min-height: 44px; }
+}
+
+/* Ripple */
+.btn-ripple { position: relative; overflow: hidden; }
+.btn-ripple .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  animation: ripple 0.6s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* ---------- Distribución / layout ---------- */
+@media (min-width: 1024px) {
+  /* más aire en escritorio y panel lateral estable */
+  .lg\:grid-cols-12 { gap: 1.75rem; }
+}
+@media (min-width: 1280px) {
+  .max-w-7xl { max-width: 88rem; }
+}
+
+/* Scroll horizontal cómodo para navegación en móvil */
+@media (max-width: 640px) {
+  nav.flex.flex-wrap { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  nav.flex.flex-wrap::-webkit-scrollbar { display: none; }
+  nav.flex.flex-wrap .nav-pill { flex: 0 0 auto; }
+}
+
+/* Safe-area para la barra superior fija */
+header.sticky { padding-top: var(--safe-top); }
+
+/* ---------- Barra de progreso de scroll ---------- */
+#scrollProgress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent, #6d28d9), var(--color-link, #1d4ed8));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+
+/* ---------- Botón volver arriba ---------- */
+#backToTop {
+  position: fixed;
+  right: max(1rem, var(--safe-right));
+  bottom: calc(1.25rem + var(--safe-bottom));
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border, #ddd6fe);
+  background: var(--surface-card, #ffffff);
+  color: var(--color-accent, #6d28d9);
+  box-shadow: 0 10px 24px -10px rgba(30, 27, 75, 0.35);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: 0; visibility: hidden;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out), visibility 0.25s;
+  z-index: 55;
+}
+#backToTop.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+@media (hover: hover) { #backToTop:hover { transform: translateY(-2px) scale(1.05); } }
+#backToTop:active { transform: scale(0.95); }
+
+/* ---------- Fondo con profundidad sutil ---------- */
+body {
+  background-image:
+    radial-gradient(900px 500px at 100% -10%, color-mix(in srgb, var(--color-accent, #6d28d9) 10%, transparent), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, color-mix(in srgb, var(--color-link, #1d4ed8) 8%, transparent), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Reduce "salto" de imágenes */
+img { display: block; }
+
+/* Contenido fluido en pantallas muy grandes */
+@media (min-width: 1600px) { html { font-size: 17px; } }

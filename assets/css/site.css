@@ -1,0 +1,154 @@
+:root {
+      --bg-page: #f5f3ff;
+      --surface-card: #ffffff;
+      --color-primary: #1e1b4b;
+      --color-accent: #6d28d9;
+      --color-link: #1d4ed8;
+      --color-accent-soft: #ede9fe;
+      --color-border: #ddd6fe;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-accent: #5b21b6;
+      --font-active: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --base-font-size: 16px;
+      --card-radius: 1.25rem;
+      --card-shadow: 0 8px 24px -10px rgba(30, 27, 75, 0.14);
+    }
+
+    html {
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      font-family: var(--font-active);
+      background-color: var(--bg-page);
+      color: var(--color-text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease, font-size 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    .text-main-custom {
+      color: var(--color-text-primary);
+    }
+
+    .text-sec-custom {
+      color: var(--color-text-secondary);
+    }
+
+    .surface-card {
+      background-color: var(--surface-card);
+      border-color: var(--color-border);
+      border-width: 1px;
+      border-style: solid;
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      transition: border-radius 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-accent {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(0.93);
+    }
+
+    .btn-primary-dark {
+      background-color: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary-dark:hover {
+      filter: brightness(1.12);
+    }
+
+    .badge-soft {
+      background-color: var(--color-accent-soft);
+      color: var(--color-text-accent);
+    }
+
+    .ring-custom:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+    }
+
+    /* Estilo explícito y de alto contraste para la barra de enlace / liga (nunca negra ni oculta) */
+    .link-bar-shell {
+      background-color: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: var(--color-link);
+    }
+
+    a.active-link-anchor,
+    .active-link-anchor {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+
+    a.active-link-anchor:hover,
+    .active-link-anchor:hover {
+      color: #1e3a8a;
+    }
+
+    /* Resaltado cuando está activo el interruptor global de Edición Libre en Página */
+    body.free-edit-active [data-editable-key] {
+      outline: 1.5px dashed color-mix(in srgb, var(--color-accent) 65%, transparent);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+      transition: outline-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    body.free-edit-active [data-editable-key]:hover {
+      outline: 2px dashed var(--color-accent);
+      background-color: color-mix(in srgb, var(--color-accent-soft) 75%, transparent);
+    }
+
+    .inline-free-editor {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      color: var(--color-text-primary);
+      background-color: #ffffff;
+      border: 2px solid var(--color-accent);
+      border-radius: 8px;
+      padding: 2px 6px;
+      width: 100%;
+      min-width: 90px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      z-index: 40;
+    }
+
+    /* Volteo 3D para Flashcards y Memorama */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.35, 1.15, 0.4, 1);
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
