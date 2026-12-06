@@ -39,7 +39,7 @@ https://ey-liam.github.io/prefijos-sufijos-etimos/
 - **Accesibilidad**: foco visible, navegación por teclado, `role="button"`, `aria-*`, `prefers-reduced-motion`.
 - **Estabilidad**: sin CDN de Tailwind (CSS generado embebido), `defer`, manejo de errores y promesas, `max-width`, anti-desborde horizontal.
 - **Aprendizaje**: editor de fichas, persistencia local, audio ambiental (Web Audio), música, Memorama, Flashcards, Quiz.
-- **Exportar**: descarga un HTML **autónomo** (`inter.html`) con tus cambios, incrustando CSS/JS.
+- **Descargar resultados**: exporta tus tarjetas y progreso en **CSV** (no HTML).
 
 ## 🚀 Uso local
 

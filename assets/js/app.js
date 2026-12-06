@@ -7,7 +7,7 @@
       autoSaveBadge: 'Guardado automático activo',
       freeEditLabel: 'Edición Libre en Página: OFF',
       copyLinkBtnText: 'Copiar liga',
-      topDownloadBtnText: 'Descargar HTML',
+      topDownloadBtnText: 'Descargar resultados',
       pageTitle: 'Prefijos y sufijos étimos',
       headerChipText: 'Solo prefijos y sufijos',
       pageSubtitle: 'Espacio personalizable para crear y memorizar prefijos y sufijos de origen latino',
@@ -34,12 +34,12 @@
       statAudioLabel: 'Audio activo',
       ctaGoEditorText: '+ Ir a crear mis tarjetas y editar diseño',
       ctaGoPlayText: 'Abrir Actividad Interactiva (Memorama)',
-      ctaDownloadMainText: 'Descargar HTML',
+      ctaDownloadMainText: 'Descargar resultados',
       previewCardsTitle: 'Tus tarjetas creadas',
       previewManageLinkText: 'Administrar en Modo Editor',
       editorBlock1Title: '1. Enlace, títulos, foto y datos de creadores',
       editorBlock1Desc: 'Modifica cualquier campo; todo se guarda automáticamente.',
-      exportHtmlBtnText: 'Descargar HTML',
+      exportHtmlBtnText: 'Descargar resultados',
       labelLinkField: 'Liga / Enlace editable',
       labelTitleField: 'Título de la página',
       labelSubtitleField: 'Subtítulo',
@@ -214,7 +214,7 @@
     };
 
     const DEFAULT_STATE = {
-      linkUrl: 'https://estudio.interactivo/prefijos-y-sufijos-etimos-mugrosas',
+      linkUrl: 'https://ey-liam.github.io/prefijos-sufijos-etimos/',
       texts: { ...DEFAULT_TEXTS },
       photoDataUrl: '',
       photoRotation: 0,
@@ -237,13 +237,14 @@
       shadowKey: 'soft',
       cards: [], // Inicia vacío: 0 fichas
       audio: {
-        mode: 'none', // 'none' | 'ambient' | 'file' | 'url'
+        mode: 'ambient', // 'none' | 'ambient' | 'file' | 'url'
         trackTitle: 'Melodía ambiental de estudio',
         trackName: 'Sin pista cargada',
         customUrl: '',
         volume: 0.65,
         loop: true,
-        isPlaying: false
+        isPlaying: false,
+        muted: false
       }
     };
 
@@ -309,6 +310,7 @@
       syncAllInputsAndViews();
       renderLabelsManager();
       switchSection('main');
+      applyAmbientDefault();
     }
 
     function mergeState(base, incoming) {
@@ -336,7 +338,7 @@
         cleanState.texts.welcomeHeading = 'Holaa ¿Esta list@ para practicar?';
       }
       if (!cleanState.linkUrl || String(cleanState.linkUrl).trim() === '') {
-        cleanState.linkUrl = 'https://estudio.interactivo/prefijos-y-sufijos-etimos-mugrosas';
+        cleanState.linkUrl = 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
       }
 
       return cleanState;
@@ -513,7 +515,7 @@
     function normalizeAndSaveLink(rawValue) {
       const trimmed = String(rawValue || '').trim();
       if (!trimmed) {
-        state.linkUrl = 'https://estudio.interactivo/prefijos-y-sufijos-etimos-mugrosas';
+        state.linkUrl = 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
       } else if (!/^https?:\/\//i.test(trimmed) && !trimmed.startsWith('/')) {
         state.linkUrl = `https://${trimmed}`;
       } else {
@@ -523,7 +525,7 @@
     }
 
     function refreshLinkDisplays(rawLink) {
-      const displayStr = String(rawLink || '').trim() || 'https://estudio.interactivo/prefijos-y-sufijos-etimos-mugrosas';
+      const displayStr = String(rawLink || '').trim() || 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
       const safeHref = /^https?:\/\//i.test(displayStr) || displayStr.startsWith('/') ? displayStr : `https://${displayStr}`;
 
       const topText = document.getElementById('topLinkVisibleText');
@@ -550,7 +552,7 @@
     }
 
     function copyCurrentLink() {
-      const val = state.linkUrl || 'https://estudio.interactivo/prefijos-y-sufijos-etimos-mugrosas';
+      const val = state.linkUrl || 'https://ey-liam.github.io/prefijos-sufijos-etimos/';
       const temp = document.createElement('input');
       temp.value = val;
       document.body.appendChild(temp);
@@ -1099,6 +1101,7 @@
     }
 
     function syncMusicUI() {
+      syncMuteUI();
       const volPct = Math.round(Number(state.audio.volume ?? 0.65) * 100);
       const isPlaying = Boolean(state.audio.isPlaying);
       const loopOn = Boolean(state.audio.loop);
@@ -1208,8 +1211,9 @@
         if (!AudioContextClass) return;
         ambientCtx = new AudioContextClass();
         ambientGain = ambientCtx.createGain();
-        ambientGain.gain.value = Math.max(0.01, Number(state.audio.volume ?? 0.65) * 0.08);
+        ambientGain.gain.value = (state.audio.muted ? 0 : Math.max(0.01, Number(state.audio.volume ?? 0.65) * 0.08));
         ambientGain.connect(ambientCtx.destination);
+        if (ambientCtx.state === 'suspended') { ambientCtx.resume().catch(() => {}); }
 
         const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
         let step = 0;
@@ -1726,7 +1730,7 @@
       clone.querySelector('#statusBanner')?.classList.add('hidden');
       clone.querySelectorAll('script[data-preloaded-state]').forEach((s) => s.remove());
 
-      const linkVal = (state.linkUrl || 'https://estudio.interactivo/prefijos-y-sufijos-etimos-mugrosas').trim();
+      const linkVal = (state.linkUrl || 'https://ey-liam.github.io/prefijos-sufijos-etimos/').trim();
       const safeHref = /^https?:\/\//i.test(linkVal) || linkVal.startsWith('/') ? linkVal : `https://${linkVal}`;
       const effectiveLinkColor = state.linkColor || '#1d4ed8';
 
@@ -1868,3 +1872,97 @@ async function inlineExternalAssets(clone) {
     } catch (_) { s.setAttribute('src', abs(src)); }
   }
 }
+
+    /* =======================================================================
+       DESCARGAR RESULTADOS (CSV) — sin exportar HTML
+       ======================================================================= */
+    function downloadResults() {
+      const cards = Array.isArray(state.cards) ? state.cards : [];
+      const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const rows = [['Término', 'Significado', 'Categoría', 'Ejemplo']];
+      cards.forEach((c) => rows.push([c.term, c.meaning, c.category, c.example]));
+
+      const meta = [
+        [], ['RESUMEN DE RESULTADOS'],
+        ['Tarjetas', String(cards.length)],
+        ['Parejas memorama', String((memo.matchedPairIds || []).length) + ' / ' + String(Math.floor((memo.deck || []).length / 2))],
+        ['Movimientos memorama', String(memo.moves || 0)],
+        ['Tiempo memorama', formatSeconds(memo.seconds || 0)],
+        ['Quiz aciertos', String(study.quizCorrectCount || 0) + ' / ' + String((study.quizOrder || []).length)],
+        ['Creador(es)', String(state.texts.creatorsName || '')],
+        ['Grupo', String(state.texts.groupName || '')],
+        ['Sitio', 'https://ey-liam.github.io/prefijos-sufijos-etimos/']
+      ];
+
+      const csv = rows.map((r) => r.map(esc).join(',')).join('\r\n') +
+        '\r\n' + meta.map((r) => r.map(esc).join(',')).join('\r\n');
+
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'resultados-prefijos-sufijos.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showBanner('Resultados descargados en "resultados-prefijos-sufijos.csv".');
+    }
+
+    /* =======================================================================
+       MUTE GLOBAL DE MÚSICA
+       ======================================================================= */
+    function toggleMute() {
+      state.audio.muted = !state.audio.muted;
+      try { htmlAudio.muted = Boolean(state.audio.muted); } catch (e) {}
+      if (ambientCtx && ambientGain) {
+        const target = state.audio.muted ? 0 : Math.max(0.005, Number(state.audio.volume ?? 0.65) * 0.08);
+        try { ambientGain.gain.setTargetAtTime(target, ambientCtx.currentTime, 0.03); } catch (e) {}
+      }
+      syncMuteUI();
+      syncMusicUI();
+      saveToStorage();
+    }
+
+    function syncMuteUI() {
+      const btn = document.getElementById('muteToggle');
+      if (!btn) return;
+      const muted = Boolean(state.audio.muted);
+      btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      btn.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar música');
+      btn.title = muted ? 'Activar sonido' : 'Silenciar música';
+      btn.classList.toggle('is-muted', muted);
+      const icon = btn.querySelector('[data-mute-icon]');
+      if (icon) icon.textContent = muted ? '🔇' : '🔊';
+      const label = btn.querySelector('[data-mute-label]');
+      if (label) label.textContent = muted ? 'Sonido off' : 'Sonido on';
+    }
+
+    /* =======================================================================
+       MÚSICA AMBIENTE POR DEFECTO (respeta políticas de autoplay)
+       ======================================================================= */
+    function applyAmbientDefault() {
+      try {
+        if (state.audio.mode !== 'ambient') state.audio.mode = 'ambient';
+        if (state.audio.muted) { syncMuteUI(); return; }
+        state.audio.isPlaying = true;
+        // Intento inmediato (puede requerir gesto del usuario)
+        try { useAmbientSynthTrack(true); } catch (e) {}
+        syncMuteUI();
+
+        const kick = () => {
+          if (state.audio.mode === 'ambient' && state.audio.isPlaying && !state.audio.muted) {
+            try { useAmbientSynthTrack(true); } catch (e) {}
+          }
+          cleanup();
+        };
+        const cleanup = () => {
+          ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => document.removeEventListener(ev, kick));
+        };
+        ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => document.addEventListener(ev, kick, { once: true, passive: true }));
+      } catch (e) { /* estabilidad */ }
+    }
+
+    /* Mantener compatibilidad: silenciar si se pausa */
+    window.toggleMute = toggleMute;
+    window.downloadResults = downloadResults;

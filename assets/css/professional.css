@@ -1,0 +1,103 @@
+/* =====================================================================
+   professional.css — acabado profesional, menús desplegables, QR,
+   barra inferior, tarjeta de creadores, animación de volteo de carta.
+   Se carga al final. Optimizado.
+   ===================================================================== */
+
+/* ---------- Mute rápido arriba ---------- */
+.mute-toggle {
+  display: inline-flex; align-items: center; gap: .4rem;
+  white-space: nowrap; border-radius: 9999px;
+  transition: background-color .18s ease, transform .12s ease, color .18s ease;
+}
+.mute-toggle:active { transform: scale(.96); }
+.mute-toggle.is-muted { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+/* ---------- Menús desplegables nativos ---------- */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-summary {
+  list-style: none; cursor: pointer; user-select: none;
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .45rem .9rem; border-radius: 9999px;
+  border: 1px solid var(--color-border, #ddd6fe);
+  background: #ffffff; color: var(--color-text-primary, #0f172a);
+  font-size: .75rem; font-weight: 700;
+  transition: background-color .18s ease, border-color .18s ease, transform .12s ease;
+}
+.dropdown-summary::-webkit-details-marker { display: none; }
+.dropdown-summary::marker { content: ""; }
+.dropdown-summary:hover { background: #f8fafc; border-color: var(--color-accent, #6d28d9); }
+.dropdown[open] .dropdown-summary { background: var(--color-accent-soft, #ede9fe); border-color: var(--color-accent, #6d28d9); }
+.dropdown-panel {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 50;
+  min-width: 14rem; padding: .5rem;
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--color-border, #ddd6fe);
+  border-radius: 1rem; box-shadow: 0 18px 40px -16px rgba(30,27,75,.3);
+  transform-origin: top right;
+  animation: dropIn .18s cubic-bezier(.22,.61,.36,1) both;
+}
+.dropdown-item {
+  display: block; width: 100%; text-align: left;
+  padding: .55rem .7rem; border-radius: .6rem;
+  font-size: .78rem; font-weight: 600; color: var(--color-text-primary, #0f172a);
+  background: transparent; border: 0; cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.dropdown-item:hover { background: var(--color-accent-soft, #ede9fe); color: var(--color-text-accent, #5b21b6); }
+.dropdown-qr { display: flex; justify-content: center; padding: .6rem .5rem .3rem; }
+.dropdown-qr img { width: 140px; height: 140px; border-radius: .5rem; background: #fff; padding: .25rem; border: 1px solid var(--color-border, #ddd6fe); }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tarjeta de creadores / equipo ---------- */
+.creator-card { overflow: hidden; }
+.creator-card .border-slate-100 { border-color: color-mix(in srgb, var(--color-border, #ddd6fe) 60%, transparent); }
+#photoDropZone, .group.relative.w-36.h-36 { border-radius: 1.25rem; }
+.creator-card h2 { letter-spacing: .04em; }
+.creator-card [id="sidebarCreatorsName"], .creator-card #sidebarCreatorsName { font-size: 1.05rem; }
+
+/* ---------- Barra inferior de acciones ---------- */
+.bottom-bar {
+  max-width: 80rem; margin: 1.5rem auto 0; width: calc(100% - 2rem);
+  padding: 1.1rem 1.25rem; border-radius: 1.25rem;
+}
+.bottom-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.bottom-bar-text { display: flex; flex-direction: column; gap: .15rem; }
+.bottom-bar-text strong { color: var(--color-text-primary, #0f172a); font-size: .95rem; }
+.bottom-bar-text span { color: var(--color-text-secondary, #475569); font-size: .78rem; }
+.bottom-bar-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.bb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; padding: .65rem 1.1rem; border-radius: .85rem;
+  font-size: .82rem; font-weight: 700; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: transform .15s ease, filter .15s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.bb-btn:active { transform: scale(.97); }
+.bb-primary { background: var(--color-accent, #6d28d9); color: #fff; }
+.bb-primary:hover { filter: brightness(.93); box-shadow: 0 10px 22px -10px rgba(109,40,217,.5); }
+.bb-secondary { background: var(--color-primary, #1e1b4b); color: #fff; }
+.bb-secondary:hover { filter: brightness(1.1); }
+.bb-ghost { background: #fff; color: var(--color-link, #1d4ed8); border-color: var(--color-border, #ddd6fe); }
+.bb-ghost:hover { background: #f8fafc; }
+@media (max-width: 640px) {
+  .bottom-bar { width: calc(100% - 1.5rem); }
+  .bottom-bar-actions { width: 100%; }
+  .bottom-bar-actions .bb-btn { flex: 1 1 auto; }
+  .dropdown-panel { right: auto; left: 0; transform-origin: top left; min-width: 12rem; }
+}
+
+/* ---------- Animación de volteo de carta (mejorada) ---------- */
+.perspective-1000 { perspective: 1400px; }
+.preserve-3d { transform-style: preserve-3d; transition: transform .55s cubic-bezier(.35,1.15,.4,1); will-change: transform; }
+.preserve-3d.rotate-y-180 { transform: rotateY(180deg); }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .preserve-3d.is-flipping { animation: cardFlip .55s cubic-bezier(.35,1.15,.4,1); }
+}
+@keyframes cardFlip { 0% { transform: rotateY(0); } 100% { transform: rotateY(180deg); } }
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-panel { animation: none; }
+  .mute-toggle, .dropdown-summary, .bb-btn, .dropdown-item { transition: none; }
+}
